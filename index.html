@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rishi Gudimalla — Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Inter', sans-serif;
+    --bg: #ffffff;
+    --bg-secondary: #f7f7f5;
+    --text-primary: #1a1a1a;
+    --text-secondary: #555550;
+    --text-tertiary: #999990;
+    --border: rgba(0,0,0,0.1);
+    --border-md: rgba(0,0,0,0.18);
+    --teal-bg: #E1F5EE;
+    --teal-border: #9FE1CB;
+    --teal-mid: #1D9E75;
+    --teal-dark: #0F6E56;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --bg-secondary: #222220;
+      --text-primary: #f0f0ed;
+      --text-secondary: #a8a8a0;
+      --text-tertiary: #666660;
+      --border: rgba(255,255,255,0.1);
+      --border-md: rgba(255,255,255,0.18);
+      --teal-bg: #04342C;
+      --teal-border: #0F6E56;
+      --teal-mid: #1D9E75;
+      --teal-dark: #5DCAA5;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-mono);
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  /* NAV */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+  .topbar-id {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.12em;
+  }
+  .topbar-nav { display: flex; gap: 1.5rem; }
+  .topbar-nav a {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .topbar-nav a:hover { color: var(--text-primary); }
+
+  /* HERO */
+  .hero-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 3rem;
+  }
+  .hero-name {
+    font-family: var(--font-sans);
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--text-tertiary);
+    margin-bottom: 1.25rem;
+  }
+  .hero-bio {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-contact { display: flex; flex-direction: column; gap: 6px; }
+  .contact-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .contact-line:hover { color: var(--text-primary); }
+  .contact-line i { font-size: 14px; color: var(--text-tertiary); }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 6px 12px;
+    border: 0.5px solid var(--teal-mid);
+    border-radius: 99px;
+    color: var(--teal-dark);
+    background: var(--teal-bg);
+    margin-top: 1.25rem;
+  }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal-mid);
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--teal-bg);
+    border: 0.5px solid var(--teal-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--teal-dark);
+    margin-bottom: 1rem;
+    margin-left: auto;
+  }
+
+  .cert-strip {
+    background: var(--teal-bg);
+    border: 0.5px solid var(--teal-border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--teal-dark);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.6;
+  }
+  .cert-strip i { font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+
+  /* SECTION HEADERS */
+  .section-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+  }
+  .section-rule {
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  /* ENTRIES (edu + experience) */
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .entry-org {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .entry-role {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+  }
+  .entry-date {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .entry-body {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    grid-column: 1 / -1;
+  }
+  .entry-body li { margin-bottom: 3px; margin-left: 1.1rem; }
+
+  /* TAGS */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 0.6rem;
+    grid-column: 1 / -1;
+  }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border: 0.5px solid var(--border-md);
+    border-radius: 99px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+  }
+
+  /* PROJECT CARDS */
+  .project-card {
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    background: var(--bg);
+    transition: border-color 0.15s;
+  }
+  .project-card:hover { border-color: var(--border-md); }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    gap: 1rem;
+  }
+  .project-name {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .project-date {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .project-body {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+    padding-left: 1.1rem;
+  }
+  .project-body li { margin-bottom: 3px; }
+
+  /* SKILLS */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+  .skill-block {
+    padding: 1rem;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+  }
+  .skill-label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--text-tertiary);
+    margin-bottom: 8px;
+  }
+  .skill-items {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    font-family: var(--font-mono);
+  }
+
+  /* FOOTER */
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.5px solid var(--border);
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .footer-copy {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+  }
+  .footer-links { display: flex; gap: 16px; }
+  .footer-links a {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-links a:hover { color: var(--text-primary); }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .hero-row { grid-template-columns: 1fr; }
+    .avatar { margin-left: 0; }
+    .topbar-nav { gap: 1rem; }
+    .hero-name { font-size: 32px; }
+    .project-header { flex-direction: column; gap: 0.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <span class="topbar-id">RG · portfolio · 2026</span>
+    <nav class="topbar-nav">
+      <a href="#exp">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="mailto:gudimallarishi05@gmail.com">contact</a>
+    </nav>
+  </header>
+
+  <section class="hero-row">
+    <div>
+      <h1 class="hero-name">Rishi<br>Gudimalla</h1>
+      <div class="hero-title">CS · CYBERSECURITY · ML</div>
+      <p class="hero-bio">Rutgers CS senior building tools at the intersection of AI and security — from LLM-driven threat modelers to blue team home labs. Dean's List, CompTIA Security+ candidate.</p>
+      <div class="hero-contact">
+        <a class="contact-line" href="mailto:gudimallarishi05@gmail.com"><i class="ti ti-mail" aria-hidden="true"></i>gudimallarishi05@gmail.com</a>
+        <a class="contact-line" href="https://linkedin.com/in/rishigudimalla" target="_blank"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>linkedin.com/in/rishigudimalla</a>
+        <a class="contact-line" href="https://github.com/grishi05" target="_blank"><i class="ti ti-brand-github" aria-hidden="true"></i>github.com/grishi05</a>
+        <a class="contact-line" href="tel:+16097218866"><i class="ti ti-phone" aria-hidden="true"></i>(609) 721-8866</a>
+      </div>
+      <div class="status-badge"><span class="status-dot"></span>open to full-time roles · may 2026</div>
+    </div>
+    <div>
+      <div class="avatar">RG</div>
+      <div class="cert-strip">
+        <i class="ti ti-shield-check" aria-hidden="true"></i>
+        <span>comptia security+<br>sy0-701 · expected jun 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="exp">
+    <div class="section-row"><span class="section-eyebrow">education</span><div class="section-rule"></div></div>
+    <div class="entry">
+      <div>
+        <div class="entry-org">Rutgers University — New Brunswick</div>
+        <div class="entry-role">B.S. Computer Science · Dean's List</div>
+      </div>
+      <div class="entry-date">Sep 2022 – May 2026</div>
+      <div class="entry-body">Data Structures, Algorithms, Internet Technology, Artificial Intelligence, Computer Security, Systems Programming.</div>
+      <div class="tags">
+        <span class="tag">HackRU</span>
+        <span class="tag">Cybersecurity Club</span>
+        <span class="tag">Powerlifting Club</span>
+        <span class="tag">USACS</span>
+      </div>
+    </div>
+
+    <div class="section-row"><span class="section-eyebrow">experience</span><div class="section-rule"></div></div>
+    <div class="entry">
+      <div>
+        <div class="entry-org">Staffaly Inc.</div>
+        <div class="entry-role">ML Financial Analyst Intern</div>
+      </div>
+      <div class="entry-date">Jun – Aug 2024</div>
+      <div class="entry-body"><ul>
+        <li>Applied ML models improving decision accuracy by 8% and reducing operational costs by 6%.</li>
+        <li>Automated data pipelines for financial trend analysis, boosting forecast precision by 3%.</li>
+        <li>Built statistical anomaly detection on financial datasets, improving model reliability by 7%.</li>
+      </ul></div>
+      <div class="tags">
+        <span class="tag">python</span><span class="tag">tensorflow</span><span class="tag">scikit-learn</span>
+      </div>
+    </div>
+    <div class="entry">
+      <div>
+        <div class="entry-org">Staffaly Inc.</div>
+        <div class="entry-role">Software Engineering Intern</div>
+      </div>
+      <div class="entry-date">Jun – Aug 2023</div>
+      <div class="entry-body"><ul>
+        <li>Cut page load times by 7% via React.js optimizations.</li>
+        <li>Integrated third-party APIs improving user interactions by 6%.</li>
+        <li>Analyzed user behavior with Google Analytics, increasing engagement by 12%.</li>
+      </ul></div>
+      <div class="tags">
+        <span class="tag">react</span><span class="tag">javascript</span><span class="tag">google analytics</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-row"><span class="section-eyebrow">projects</span><div class="section-rule"></div></div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">ThreatLens — LLM-driven threat modeling tool</div>
+        <div class="project-date">Mar 2026 – present</div>
+      </div>
+      <ul class="project-body">
+        <li>FastAPI + GPT-4o-mini pipeline classifying OWASP Top 10 vulnerabilities from app descriptions.</li>
+        <li>Dockerized and deployed to Azure App Service; Azure Blob Storage for persistent report IDs.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">fastapi</span><span class="tag">docker</span><span class="tag">azure</span><span class="tag">gpt-4o-mini</span><span class="tag">owasp</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">SOC blue team home lab</div>
+        <div class="project-date">Jul 2025 – present</div>
+      </div>
+      <ul class="project-body">
+        <li>Virtualized enterprise network: Active Directory, pfSense firewall, Ubuntu log server.</li>
+        <li>Deployed Splunk SIEM with custom SPL queries for brute-force and privilege escalation detection.</li>
+        <li>Full simulated incident response with written report and mitigation steps.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">splunk</span><span class="tag">active directory</span><span class="tag">vmware</span><span class="tag">siem</span><span class="tag">incident response</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">Incident response chatbot</div>
+        <div class="project-date">Dec 2024 – May 2025</div>
+      </div>
+      <ul class="project-body">
+        <li>Real-time chatbot for automated threat triage and vulnerability lookup using FastAPI + Python.</li>
+        <li>Log upload support with AI analysis; Axios for frontend-backend data flow.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">fastapi</span><span class="tag">python</span><span class="tag">axios</span><span class="tag">openai api</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-row"><span class="section-eyebrow">skills</span><div class="section-rule"></div></div>
+    <div class="skill-grid">
+      <div class="skill-block">
+        <div class="skill-label">languages</div>
+        <div class="skill-items">Python<br>C / C++<br>Bash<br>SQL<br>Java</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">security tools</div>
+        <div class="skill-items">Splunk (SIEM)<br>Wireshark<br>Snort<br>Nmap<br>Nessus</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">security skills</div>
+        <div class="skill-items">Log Analysis<br>Incident Response<br>Vuln Scanning<br>System Hardening<br>OWASP Top 10</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">platforms</div>
+        <div class="skill-items">Active Directory<br>VMware / VirtualBox<br>Linux (Ubuntu)<br>Windows Server<br>Azure</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">development</div>
+        <div class="skill-items">FastAPI<br>TensorFlow<br>Docker<br>GitHub Actions<br>OpenAI API</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <span class="footer-copy">© 2026 rishi gudimalla</span>
+    <div class="footer-links">
+      <a href="mailto:gudimallarishi05@gmail.com">email</a>
+      <a href="https://linkedin.com/in/rishigudimalla" target="_blank">linkedin</a>
+      <a href="https://github.com/grishi05" target="_blank">github</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
